@@ -6,7 +6,7 @@ Implements the Master 5-Step Production System:
   Step 2: Voiceover Audio Intake (User Upload or Generation)
   Step 3: Zero-Fake Archival Asset Sourcing (Wikimedia Commons / Wikipedia / Openverse / Archive / NASA / LOC)
   Step 4: WhisperX Word-Level Transcript Alignment & Asset Timeline Mapping
-  Step 5 & 5(1): Gap Analysis & Interactive Visual Selection (Lemo-Opuscar, 3D-Animator, & Glitch-Free Combos)
+  Step 5 & 5(1): Gap Analysis & Visual Selection (Lemo-Opuscar Full-Potential Gaps; Independent 3D-Animator)
 """
 
 import os
@@ -196,7 +196,7 @@ def execute_step4_audio_mapping_and_gaps(audio_path: str, assets_manifest: List[
 # SCRIPT-AWARE plan.md GENERATOR & RESEARCH-DRIVEN GAP PLANNER
 # -------------------------------------------------------------
 def _infer_gap_recommendation(text: str) -> Dict[str, Any]:
-    """Heuristically suggest initial 3D-Animator + Lemo-Opuscar engine/combo directions for a gap sentence."""
+    """Heuristically suggest initial Lemo-Opuscar gap visual directions for a no-asset sentence."""
     low = text.lower()
     if any(k in low for k in ("hack", "code", "cyber", "virus", "worm", "network", "server", "data", "scan", "radar", "gps", "signal", "satellite")):
         return {

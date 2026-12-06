@@ -43,7 +43,6 @@ documentary-3d-by-ashu-dalal-version-3/
     │       └── kit/                 # mix.py (15%-20% SFX clamp) & present/ reel tools
     ├── 3d-animator/            # Independent, flexible full-potential 3D-Animator engine
     │   ├── SKILL.md
-    │   ├── 3D-Animator-Skill.pdf
     │   ├── references/
     │   └── kit/
     └── lemo-opuscar/           # Full Lemo-Opuscar Studio (99 film styles, core post-FX, guides)
@@ -68,3 +67,10 @@ python studio.py --fetch-models="camera,desk" --out=models --res=1k
 python studio.py --render-board --script=my_project/board_engine.py --stills=2,5
 python studio.py --render-3d --style=blueprint --stills=2.5
 ```
+
+---
+
+## 📄 Copyright & License
+
+Copyright © 2026 **Ashvjeet Dalal** (**Ashu Dalal**).  
+Licensed under the [MIT License](LICENSE) (third-party bundled modules under skills/lemo-opuscar/ retain their respective licenses in skills/lemo-opuscar/LICENSE).
