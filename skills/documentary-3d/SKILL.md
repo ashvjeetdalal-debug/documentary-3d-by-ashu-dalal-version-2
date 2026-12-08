@@ -8,7 +8,7 @@ description: Master Documentary & 3D Production Suite by Ashu Dalal. Uses Ashu D
 Build narrated cinematic documentary videos and 3D films in code using **3 clean, independent engines** (zero combinations):
 1. **Main Documentary Backbone**: **Ashu Dalal (`kaz-documentary`) Evidence-Board (`board_engine.py`) + Vintage 2D (`vintage_engine.py`)**.
 2. **Gap Visuals Engine (`lemo-opuscar`)**: 99 film styles, `STYLE.md`, `demo/`, `DIRECTOR.md` / `TECHNIQUE.md`, GTAO + Bokeh DOF, and VHS/CRT post-FX — used at **100% full potential** for **no-asset gaps** (*khali parts*) after deep internet visual research.
-3. **Flexible 3D Engine (`3d-animator`)**: Used **whenever and wherever the user wants** (standalone 3D scenes, explainers, product shots, reels) at **100% full potential** (48x Halton HDR motion blur, thin-lens bokeh DOF, cosine sky soft shadows, 12 `styles.js` looks, optional `.glb`/`.gltf`).
+3. **Flexible 3D Engine (`3d-animator` Pro v2.0)**: Used **whenever and wherever the user wants** (standalone 3D scenes, multi-shot explainers, product shots, reels) at **100% full potential** (`kit/engine/` with `GTAO`, `HDRI`, `PBR`, Volumetric God Rays, 48x Halton HDR motion blur, bokeh DOF, GPU `PathTracer`, `DeterministicPhysics`, `TimelineEngine`, `15` `engine/styles.js` looks, optional `.glb`/`.gltf`).
 
 ---
 

@@ -1,19 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>film</title><link rel="icon" href="data:,">
-<script type="importmap">
-{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
-</script>
-<style>html, body { margin: 0; background: #000; } #stage { display: block; width: 1920px; height: 1080px; }</style>
-</head><body>
-<canvas id="stage" width="1920" height="1080"></canvas>
-<script type="module">
-// Open this page in a browser to scrub the film: ?t=2.5 shows one frame, ?play=1 plays it (preview quality).
-const film = await import('./film.js');
-window.__ready = true;
-const q = new URLSearchParams(location.search);
-if (!q.has('render')) {
-  if (q.has('play')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % window.total, 1); requestAnimationFrame(loop); }; loop(); }
-  else window.renderAt(parseFloat(q.get('t') || '2'), parseInt(q.get('n') || '16'));
-}
-</script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>3D Animator Pro</title>
+  <link rel="icon" href="data:,">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/webgpu": "./node_modules/three/build/three.webgpu.js",
+      "three/tsl": "./node_modules/three/build/three.tsl.js",
+      "three/addons/": "./node_modules/three/examples/jsm/",
+      "three/examples/jsm/": "./node_modules/three/examples/jsm/",
+      "three-gpu-pathtracer": "./node_modules/three-gpu-pathtracer/src/index.js",
+      "three-gpu-pathtracer/": "./node_modules/three-gpu-pathtracer/",
+      "three-mesh-bvh": "./node_modules/three-mesh-bvh/src/index.js",
+      "three-mesh-bvh/": "./node_modules/three-mesh-bvh/",
+      "troika-three-text": "./node_modules/troika-three-text/dist/troika-three-text.esm.js",
+      "troika-three-utils": "./node_modules/troika-three-utils/dist/troika-three-utils.esm.js",
+      "troika-worker-utils": "./node_modules/troika-worker-utils/dist/troika-worker-utils.esm.js",
+      "webgl-sdf-generator": "./node_modules/webgl-sdf-generator/dist/webgl-sdf-generator.mjs",
+      "bidi-js": "./node_modules/bidi-js/dist/bidi.mjs"
+    }
+  }
+  </script>
+  <style>
+    html, body { margin: 0; background: #000; overflow: hidden; }
+    body.interactive { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #090b10; }
+    #stage { display: block; }
+    body.interactive #stage { max-width: 96vw; max-height: 82vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <script type="module">
+    const q = new URLSearchParams(location.search);
+    let filmPath = q.get('film') || './film.js';
+    if (!filmPath.startsWith('./') && !filmPath.startsWith('/') && !filmPath.startsWith('http')) filmPath = './' + filmPath;
+    const { W, H, FPS } = await import('./lib.js');
+    const stage = document.getElementById('stage');
+    stage.width = W;
+    stage.height = H;
+    if (!q.has('render')) {
+      document.body.classList.add('interactive');
+    } else {
+      stage.style.width = W + 'px';
+      stage.style.height = H + 'px';
+    }
+
+    const filmModule = await import(filmPath);
+    if (typeof filmModule.init === 'function') {
+      await filmModule.init();
+    }
+    window.__ready = true;
+
+    if (!q.has('render')) {
+      if (q.has('play')) {
+        const t0 = performance.now();
+        const loop = async () => {
+          await window.renderAt(((performance.now() - t0) / 1000) % window.total, 1);
+          requestAnimationFrame(loop);
+        };
+        loop();
+      } else {
+        await window.renderAt(parseFloat(q.get('t') || '2'), parseInt(q.get('n') || '16', 10));
+      }
+      if (!q.has('nohud') && typeof filmModule.mountHUD === 'function') {
+        filmModule.mountHUD();
+      }
+    }
+  </script>
+</body>
+</html>

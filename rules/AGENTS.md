@@ -12,9 +12,9 @@ When authoring, editing, directing, or rendering films with this studio plugin, 
 2. **No-Asset Gaps (*Khali Parts*) = `Lemo-Opuscar` (`skills/lemo-opuscar/`) at 100% Full Potential**:
    - Whenever WhisperX + asset mapping shows a gap (*khali part*) with no archival photo, use **Lemo-Opuscar** exclusively (99 curated styles, `STYLE.md`, `demo/`, `DIRECTOR.md` pacing & 60–120 BPM grid, `TECHNIQUE.md`, `core/three/post.js` GTAO/DOF, `core/post/crt.js` VHS/CRT).
    - **MANDATORY DEEP INTERNET VISUAL RESEARCH**: Before writing or rendering any Lemo-Opuscar gap scene, deeply research on the **internet** how to visually animate and design what is being spoken in that gap, document the visual design in `plan.md`, consult the operator (Step 5(1)), and then render at full Lemo-Opuscar potential.
-3. **`3D-Animator` (`skills/3d-animator/` + `kit/`): 100% Independent & Flexible Anytime/Anywhere**:
-   - `3D-Animator` is completely independent (zero combos). Use it **whenever and wherever the user requests** a 3D animation, explainer, product shot, reel, or custom 3D scene.
-   - Whenever `3D-Animator` is used, run it at **100% full potential** (`PLAN.md`, 48x Halton HDR motion blur, thin-lens bokeh DOF, cosine sky soft shadows, 12 `styles.js` looks, optional `.glb`/`.gltf` via `model_fetcher.py`).
+3. **`3D-Animator Pro` (`skills/3d-animator/` + `kit/`): 100% Independent & Flexible Anytime/Anywhere**:
+   - `3D-Animator Pro` is completely independent (zero combos). Use it **whenever and wherever the user requests** a 3D animation, multi-shot explainer, product shot, reel, or custom 3D scene.
+   - Whenever `3D-Animator Pro` is used, run it at **100% full potential** (`PLAN.md`, modular `kit/engine/` with `GTAO`, `HDRI`, `PBR`, Volumetric God Rays, 48x Halton HDR motion blur, thin-lens bokeh DOF, optional GPU `PathTracer`, `DeterministicPhysics`, `TimelineEngine`, `audio_analyze.py`, `15` `engine/styles.js` looks, `--sheet`/`--verify`, optional `.glb`/`.gltf` via `model_fetcher.py`).
 4. **No Combinations**: Do NOT combine or bridge `3D-Animator` and `Lemo-Opuscar` into combo pipelines. Keep all 3 engines clean and independent.
 
 ---

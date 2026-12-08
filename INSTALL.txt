@@ -16,7 +16,7 @@ Quick Verification:
 Dependencies Installation:
 --------------------------
 1. Python Dependencies:
-   pip install numpy pillow opencv-python openai-whisper torch
+   pip install numpy pillow scipy opencv-python openai-whisper torch
 
    # Recommended for word-level forced alignment & auto asset fetching:
    pip install whisperx

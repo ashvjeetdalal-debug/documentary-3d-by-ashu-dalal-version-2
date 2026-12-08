@@ -6,8 +6,8 @@ Clean 3 Independent Engines (Zero Compromised Combos):
   1. MAIN DOCUMENTARY SYSTEM: Ashu Dalal Evidence-Board & Vintage 2D (board_engine.py, vintage_engine.py)
   2. GAP-ONLY VISUAL ENGINE (FULL POTENTIAL): Lemo-Opuscar Studio (99 film styles, DIRECTOR.md, TECHNIQUE.md, core/ post)
      - Used strictly for no-asset documentary gaps after deep internet visual research + plan.md consultation.
-  3. ON-DEMAND 3D ENGINE (ANYTIME & FULL POTENTIAL): 3D-Animator / Three.js (skills/3d-animator/kit/)
-     - Independent, user-controlled anytime/anywhere at full HDR 48x sub-frame potential + 12 styles.js looks.
+  3. ON-DEMAND 3D ENGINE (ANYTIME & FULL POTENTIAL): 3D-Animator Pro v2.0 / Three.js (skills/3d-animator/kit/)
+     - Independent, user-controlled anytime/anywhere at full HDR 48x sub-frame potential + 15 engine/styles.js looks.
   + AUTOMATED INTAKE & AUDIO:
     - WhisperX Word Alignment (audio_sync.py)
     - Zero-Fake Archival Asset Fetcher (asset_fetcher.py) & CC0 3D Model Fetcher (model_fetcher.py)
@@ -60,9 +60,9 @@ def list_engines():
     print(f"  - Lemo-Opuscar Studio ({styles_count} styles + DIRECTOR.md + TECHNIQUE.md + GTAO/DOF + CRT)")
     print("    Always perform deep internet visual research -> write plan.md -> build full Lemo style implementation.")
 
-    print("\n[3. 3D-ANIMATOR ENGINE (ANYTIME / ANYWHERE - 100% FULL POTENTIAL)]")
+    print("\n[3. 3D-ANIMATOR PRO v2.0 ENGINE (ANYTIME / ANYWHERE - 100% FULL POTENTIAL)]")
     print(f"  - Standalone 3D Kit: {ANIM_3D_KIT}")
-    print("    Full 48x Halton HDR motion blur, thin-lens bokeh DOF, cosine sky soft shadows & 12 styles.js looks.")
+    print("    Modular kit/engine/ (GTAO, HDRI, PBR, God Rays, 48x Halton HDR blur, PathTracer, Physics, TimelineEngine) & 15 styles.js looks.")
 
     print("\n[INTAKE, 3D MODELS & DOCUMENTARY AUDIO]")
     print(f"  - WhisperX Speech Sync & Gap Mapping: {os.path.join(DOC_SCRIPTS, 'audio_sync.py')}")
@@ -75,8 +75,8 @@ def list_engines():
 
 
 def list_styles():
-    print("\n=== 3D-ANIMATOR SHADER STYLES (12 - FOR ON-DEMAND 3D SCENES) ===")
-    for s in ['lit', 'clay', 'paper', 'shadow', 'blueprint', 'toon', 'voxel', 'thermal', 'synth', 'chrome', 'neon', 'mix']:
+    print("\n=== 3D-ANIMATOR PRO SHADER STYLES (15 - FOR ON-DEMAND 3D SCENES) ===")
+    for s in ['lit', 'clay', 'paper', 'shadow', 'blueprint', 'toon', 'voxel', 'thermal', 'synth', 'chrome', 'neon', 'mix', 'wireframe', 'golden', 'xray']:
         print(f"  - {s}")
 
     print("\n=== LEMO-OPUSCAR FILM STYLES (FOR DOCUMENTARY GAPS AT FULL POTENTIAL) ===")
@@ -88,7 +88,7 @@ def list_styles():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Documentary 3D by Ashu Dalal Version 3 - Master Studio CLI")
+    parser = argparse.ArgumentParser(description="Documentary 3D by Ashu Dalal Version 3 - Master Studio CLI", allow_abbrev=False)
     parser.add_argument("--list-engines", action="store_true", help="Show the 3 independent engines and audio setup")
     parser.add_argument("--list-styles", action="store_true", help="List all Lemo (gap) & 3D-Animator styles")
     parser.add_argument("--workflow", action="store_true", help="Show the canonical 5-Step Director Workflow")
@@ -113,13 +113,19 @@ def main():
     parser.add_argument("--auto-intake", type=str, help="Run Step 4 WhisperX sync intake on audio file")
     parser.add_argument("--render-board", action="store_true", help="PRIMARY: Render Evidence Board via board_engine.py")
     parser.add_argument("--script", type=str, default="", help="Custom project board_engine.py script path for --render-board")
-    parser.add_argument("--render-3d", action="store_true", help="3D-ANIMATOR: Render standalone Three.js 3D scene via headless Chrome at full potential")
+    parser.add_argument("--render-3d", action="store_true", help="3D-ANIMATOR PRO: Render standalone Three.js 3D scene via headless Chrome at full potential")
     parser.add_argument("--project", type=str, default="", help="Custom 3D-Animator project folder path for --render-3d")
-    parser.add_argument("--style", type=str, default="lit", help="Style name for --render-3d (styles.js)")
+    parser.add_argument("--film", type=str, default="", help="Optional entry script inside kit/ (e.g. demo_pro.js) for --render-3d")
+    parser.add_argument("--engine", type=str, default="", help="3D-Animator engine backend: raster | pathtracer | webgpu")
+    parser.add_argument("--workers", type=int, default=1, help="Parallel Chromium workers for --render-3d video renders")
+    parser.add_argument("--sheet", type=str, default="", help="Render 3x2 labeled contact sheet image path for --render-3d")
+    parser.add_argument("--verify", action="store_true", help="Run PSNR seek & frame verification after --render-3d video")
+    parser.add_argument("--pipe", type=str, default="", help="Frame pipe mode for --render-3d (raw | png)")
+    parser.add_argument("--style", type=str, default="lit", help="Style name for --render-3d (engine/styles.js, 15 looks)")
     parser.add_argument("--out", type=str, default="out/final.mp4", help="Output file path / directory")
     parser.add_argument("--stills", type=str, help="Comma-separated timestamps for still captures (e.g. 1.0,2.5)")
 
-    args, _ = parser.parse_known_args()
+    args, extra_args = parser.parse_known_args()
 
     if args.sound_mode:
         set_sound_mode(args.sound_mode)
@@ -228,7 +234,17 @@ def main():
             else:
                 raise FileNotFoundError(f"--project folder does not contain render.mjs: {cand}")
         cmd = ["node", "render.mjs"]
-        if args.stills:
+        if args.film:
+            cmd.append(f"--film={args.film}")
+        if args.engine:
+            cmd.append(f"--engine={args.engine}")
+        if args.pipe:
+            cmd.append(f"--pipe={args.pipe}")
+        if args.sheet:
+            cmd.append(f"--sheet={os.path.abspath(args.sheet)}")
+            if args.style:
+                cmd.append(f"--style={args.style}")
+        elif args.stills:
             cmd.append(f"--stills={args.stills}")
             if args.style:
                 cmd.append(f"--style={args.style}")
@@ -236,6 +252,13 @@ def main():
             cmd.append(f"--out={out_dir}")
         else:
             cmd.extend(["--video", f"--out={os.path.abspath(args.out)}", f"--style={args.style}"])
+            if args.workers and args.workers > 1:
+                cmd.append(f"--workers={args.workers}")
+            if args.verify:
+                cmd.append("--verify")
+        for ea in extra_args:
+            if ea.startswith("--") and not ea.startswith("--render-3d"):
+                cmd.append(ea)
         subprocess.run(cmd, cwd=target_kit, check=True)
         return
 

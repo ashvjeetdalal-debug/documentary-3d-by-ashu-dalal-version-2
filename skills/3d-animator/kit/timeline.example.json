@@ -1,0 +1,29 @@
+{
+  "total": 9.0,
+  "shots": [
+    {
+      "id": "intro_kinetic",
+      "start": 0.0,
+      "end": 3.0,
+      "style": "lit",
+      "transitionIn": "cut",
+      "transitionDur": 0.0
+    },
+    {
+      "id": "hybrid_analytics",
+      "start": 3.0,
+      "end": 6.0,
+      "style": "lit",
+      "transitionIn": "whip",
+      "transitionDur": 0.35
+    },
+    {
+      "id": "studio_product",
+      "start": 6.0,
+      "end": 9.0,
+      "style": "lit",
+      "transitionIn": "iris",
+      "transitionDur": 0.4
+    }
+  ]
+}

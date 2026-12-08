@@ -1,6 +1,6 @@
-# Styles: 12 looks for the same film
+# Styles: 15 looks for the same film (`3D-Animator Pro`)
 
-`kit/styles.js` re-dresses the whole scene in another look with one call. The scene code doesn't change.
+`kit/engine/styles.js` re-dresses the whole scene in another look with one call. The scene code doesn't change.
 
 | style | what it does | good for |
 | --- | --- | --- |
@@ -16,6 +16,9 @@
 | `chrome` | liquid chrome: every object polished metal reflecting a pastel studio | luxury, product hero shots |
 | `neon` | the same room at night: cold moonlight, a coral neon tube on the wall, strong glow | moody endings, night versions |
 | `mix` | a different look per object (by default blueprint, paper and voxel on the three biggest objects) | "everything at once", the finale |
+| `wireframe` | clean structural mesh wireframe geometry | CAD inspection, topology reveals |
+| `golden` | studio-lit brushed metallic gold finish | trophies, luxury hero accents |
+| `xray` | translucent Fresnel edge glow revealing internal silhouette | medical, technical cutaways |
 
 Screens (`MeshBasicMaterial`) stay screens in every look, so text on them still reads. In `thermal` they turn into heat, and in
 `shadow` they keep their picture, warmed to the lamp's colour.

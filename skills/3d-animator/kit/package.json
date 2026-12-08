@@ -1,14 +1,24 @@
 {
-  "name": "my-3d-film",
+  "name": "3d-animator-pro",
+  "version": "2.0.0",
+  "author": "Ashu Dalal",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
+    "check": "node render.mjs --check",
     "stills": "node render.mjs --stills=0.5,2.5,4.5 --n=16",
+    "sheet": "node render.mjs --sheet=out/sheet.png --n=8",
     "preview": "node render.mjs --video --n=4 --out=out/preview.mp4",
-    "final": "node render.mjs --video --n=48 --out=out/final.mp4"
+    "final": "node render.mjs --video --n=48 --out=out/final.mp4",
+    "pathtrace": "node render.mjs --engine=pathtracer --stills=2.5 --n=16 --out=stills_pt",
+    "verify": "node render.mjs --video --n=4 --out=out/verify.mp4 --verify"
   },
   "dependencies": {
-    "puppeteer": "25.12.0",
-    "three": "0.185.1"
+    "puppeteer": "^25.12.0",
+    "three": "^0.187.0",
+    "three-gpu-pathtracer": "^0.0.24",
+    "three-mesh-bvh": "^0.10.0",
+    "troika-three-text": "^0.54.0"
   }
 }

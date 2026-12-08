@@ -4,7 +4,7 @@ A clean **3-Independent-Engine Cinematic Documentary & 3D Studio** (zero combina
 
 1. **Main Documentary Engine — Ashu Dalal (`board_engine.py`, `vintage_engine.py`)**: 2.5D investigative evidence board (one continuous camera, pinned photos, red yarn/strings, typewriter labels, stamps) + vintage 2D silent-film inserts (boiling lines on twos, iris wipes, intertitle cards).
 2. **Gap Visuals Engine — Lemo-Opuscar (`skills/lemo-opuscar/`)**: 99 film styles (`dark-documentary`, `archive-lighttable`, `briefing-board`, `circuit-board`, `halftone-dossier`, etc.), GTAO + 96-tap Bokeh DOF (`core/three/post.js`), VHS/CRT post-FX (`core/post/crt.js`), `DIRECTOR.md` pacing, and `TECHNIQUE.md` mastering — used at **100% full potential** for **no-asset documentary gaps** (*khali parts*) after deep internet visual research.
-3. **Flexible 3D Engine — 3D-Animator (`skills/3d-animator/` + `kit/`)**: Code-driven Three.js 3D studio (headless Chrome offline renderer, 48x Halton HDR motion blur, thin-lens bokeh DOF, cosine sky soft shadows, 12 shader looks, handheld camera shake `handheld.py`, and 9:16 mockup reels `laptop_reel.py`). Completely independent — use **whenever and wherever you want** at **100% full potential**.
+3. **Flexible 3D Engine — 3D-Animator Pro v2.0 (`skills/3d-animator/` + `kit/engine/`)**: Modular code-driven Three.js 3D studio (headless Chrome offline renderer, `GTAOPass`, Studio HDRI, PBR materials, Volumetric God Rays, optional GPU `PathTracer`, `DeterministicPhysics`, `TimelineEngine`, `audio_analyze.py`, `48x` Halton HDR motion blur, bokeh DOF, **15** shader looks, handheld camera shake `handheld.py`, and 9:16 mockup reels `laptop_reel.py`). Completely independent — use **whenever and wherever you want** at **100% full potential**.
 4. **Automated Intake & YouTube/Internet Documentary Audio (15%–20% SFX Volume Clamp)**:
    - **WhisperX Sync & Deep-Researched Gap Planner (`audio_sync.py`, `director_workflow.py`)**: Word-level forced alignment (English, Hindi, Hinglish) and internet-researched `plan.md`.
    - **Real Internet Media & Optional CC0 3D Models (`asset_fetcher.py`, `model_fetcher.py`)**: Verified archival images (zero fake assets) and optional CC0 `.glb`/`.gltf` 3D models.
@@ -41,10 +41,10 @@ documentary-3d-by-ashu-dalal-version-3/
     │       ├── mix_and_mux.py/.sh   # Sidechain ducking & -14 LUFS multiplexer
     │       ├── splice.py/.sh        # Frame-accurate video splicing
     │       └── kit/                 # mix.py (15%-20% SFX clamp) & present/ reel tools
-    ├── 3d-animator/            # Independent, flexible full-potential 3D-Animator engine
+    ├── 3d-animator/            # Independent, flexible full-potential 3D-Animator Pro (v2.0) engine
     │   ├── SKILL.md
-    │   ├── references/
-    │   └── kit/
+    │   ├── references/         # camera.md, light.md, motion.md, styles.md, timeline.md, sound.md, present.md
+    │   └── kit/                # Modular engine/ subsystems, demo_pro.js, preflight.py, audio_analyze.py, mix.py
     └── lemo-opuscar/           # Full Lemo-Opuscar Studio (99 film styles, core post-FX, guides)
 ```
 

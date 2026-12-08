@@ -42,7 +42,10 @@ STYLES_3D = [
     {"name": "voxel", "desc": "Volumetric digital voxel cubes building up the subject block by block"},
     {"name": "thermal", "desc": "Infrared thermal surveillance heat-signature color mapping"},
     {"name": "neon", "desc": "Cyberpunk high-intensity glowing tube lighting in pure darkness"},
-    {"name": "mix", "desc": "Multi-pass layered aesthetic combining wireframe contours with clay volume"}
+    {"name": "mix", "desc": "Multi-pass layered aesthetic combining wireframe contours with clay volume"},
+    {"name": "wireframe", "desc": "Glowing technical mesh edges with crisp structural visibility"},
+    {"name": "golden", "desc": "Warm studio-lit brushed metallic gold sculptural finish"},
+    {"name": "xray", "desc": "Translucent Fresnel X-ray edge glow revealing internal silhouette structure"}
 ]
 
 
