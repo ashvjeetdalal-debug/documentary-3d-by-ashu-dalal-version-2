@@ -1,25 +1,43 @@
-MIT License
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+ANTI-CLAIM & EXCLUSIVE OWNERSHIP PROTECTION
 
-Copyright (c) 2026 Ashvjeet Dalal (Ashu Dalal)
+Copyright (c) 2026 Ashvjeet Dalal (Ashu Dalal). All Rights Reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. EXCLUSIVE OWNERSHIP
+This software, plugin, source code, architecture, modular Three.js engine scripts,
+shaders, director workflows, documentation, configuration files, and branding
+(collectively, the "Software") are the sole and exclusive intellectual property
+of Ashvjeet Dalal (Ashu Dalal) ("Owner").
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. STRICT ANTI-CLAIM & ATTRIBUTION PROTECTION
+No user, contributor, organization, or automated system may:
+  (a) Claim authorship, copyright, ownership, or original credit over the Software
+      or any modified or derivative version of this codebase;
+  (b) Remove, alter, obscure, or replace any copyright notice, `LICENSE` file,
+      or author attribution naming Ashvjeet Dalal (Ashu Dalal);
+  (c) Rebrand, white-label, relicense (including under MIT, Apache, GPL, or any
+      other license), or present any portion of the Software as their own work.
 
+3. PERMITTED USE (LIMITED RIGHT TO RUN ONLY)
+Subject to full compliance with this License, you are granted a limited,
+non-exclusive, non-transferable, revocable permission to download and execute
+the Software strictly for personal evaluation or producing rendered media outputs.
+Permission to run the Software transfers NO ownership, title, or redistribution
+rights in the underlying code.
+
+4. PROHIBITED DISTRIBUTION & COMMERCIAL USE
+Without prior express written permission from Ashvjeet Dalal (Ashu Dalal), you
+may NOT copy, publicly mirror, re-upload, redistribute, publish, sell, lease,
+sublicense, bundle into commercial products, or host the Software as a service.
+
+5. THIRD-PARTY COMPONENTS
+Bundled third-party components and dependencies — including `skills/lemo-opuscar/`
+(governed by `skills/lemo-opuscar/LICENSE`), npm packages listed in `package.json`,
+and user-fetched external media — remain subject to their respective upstream
+licenses and copyrights. Nothing in this License claims ownership over third-party
+libraries or alters their upstream terms.
+
+6. DISCLAIMER OF WARRANTY
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
----
-Note: Bundled third-party components under `skills/lemo-opuscar/` retain their
-respective upstream license terms detailed in `skills/lemo-opuscar/LICENSE`.
+IMPLIED. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM USE OF THE SOFTWARE.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Documentary 3D by Ashu Dalal Version 3 - Master Studio CLI
-Copyright (c) 2026 Ashvjeet Dalal (Ashu Dalal)
+Copyright (c) 2026 Ashvjeet Dalal (Ashu Dalal). All Rights Reserved.
+Protected under root LICENSE — no ownership claims, attribution removal, or unauthorized redistribution.
 Clean 3 Independent Engines (Zero Compromised Combos):
   1. MAIN DOCUMENTARY SYSTEM: Ashu Dalal Evidence-Board & Vintage 2D (board_engine.py, vintage_engine.py)
   2. GAP-ONLY VISUAL ENGINE (FULL POTENTIAL): Lemo-Opuscar Studio (99 film styles, DIRECTOR.md, TECHNIQUE.md, core/ post)

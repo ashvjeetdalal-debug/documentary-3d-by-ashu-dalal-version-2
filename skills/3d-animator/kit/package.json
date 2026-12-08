@@ -1,8 +1,9 @@
 {
   "name": "3d-animator-pro",
   "version": "2.0.0",
-  "author": "Ashu Dalal",
-  "license": "MIT",
+  "author": "Ashvjeet Dalal (Ashu Dalal)",
+  "copyright": "Copyright (c) 2026 Ashvjeet Dalal. All Rights Reserved.",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "scripts": {

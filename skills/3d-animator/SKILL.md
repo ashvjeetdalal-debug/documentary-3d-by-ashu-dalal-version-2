@@ -5,7 +5,7 @@ description: Make cinematic 3D films, multi-shot edits, explainers, and reels en
 
 # 3D Animator Pro (v2.0) — Code-Driven 3D Engine
 
-> **Copyright (c) 2026 Ashvjeet Dalal (Ashu Dalal)** — Licensed under the MIT License ([LICENSE](../../LICENSE)).
+> **Copyright (c) 2026 Ashvjeet Dalal (Ashu Dalal). All Rights Reserved.** — Protected under the Proprietary Anti-Claim License ([LICENSE](../../LICENSE)); no ownership claim, relicensing, removal of attribution, or unauthorized redistribution is permitted.
 
 > [!NOTE]
 > **Plugin Integration (Documentary 3D by Ashu Dalal Version 3):** `3d-animator` is an **independent, flexible full-potential 3D engine** in this plugin — use it **whenever and wherever the user wants** (standalone 3D films, multi-shot explainers, product shots, reels, or any explicit 3D scene) with its full modular `kit/engine/` pipeline (`GTAO`, `HDRI`, `PBR`, `Volumetric God Rays`, `48x Halton` motion blur, `DOF`, optional `PathTracer`, `DeterministicPhysics`, `TimelineEngine`, and **15** `engine/styles.js` looks, plus optional `.glb`/`.gltf` via `model_fetcher.py`). No-asset documentary gaps (*khali parts*) are handled separately by **Lemo-Opuscar**. Sound effects fetched on demand from YouTube/internet (`openverse_sfx.py`) are strictly clamped to **15%–20% volume** (`kit/mix.py`) so main voiceover audio is never compromised. Optional phone shake (`handheld.py` / `--handheld-csv`) is applied only in post-production reels rather than inside `film.js`.

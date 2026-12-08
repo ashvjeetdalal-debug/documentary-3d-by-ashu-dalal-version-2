@@ -72,5 +72,5 @@ python studio.py --render-3d --style=blueprint --stills=2.5
 
 ## 📄 Copyright & License
 
-Copyright © 2026 **Ashvjeet Dalal** (**Ashu Dalal**).  
-Licensed under the [MIT License](LICENSE) (third-party bundled modules under skills/lemo-opuscar/ retain their respective licenses in skills/lemo-opuscar/LICENSE).
+Copyright © 2026 **Ashvjeet Dalal** (**Ashu Dalal**). **All Rights Reserved.**  
+Protected under a [Proprietary All-Rights-Reserved & Anti-Claim License](LICENSE): users may run the tool locally, but **cannot** claim authorship/ownership, remove attribution, relicense, redistribute, or sell the codebase without prior written permission from Ashvjeet Dalal. *(Third-party bundled modules under `skills/lemo-opuscar/` retain their respective licenses in `skills/lemo-opuscar/LICENSE`.)*
